@@ -423,7 +423,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= FOOTER ================= */}
+      {/* ================ FOOTER ================ */}
       <footer className={`py-16 px-6 border-t transition-colors duration-500 ${isDark ? "bg-[#050505] border-white/10 text-white/60" : "bg-[#faf9f6] border-black/10 text-stone-600"}`}>
         <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
           <div className="space-y-6 md:col-span-2">
