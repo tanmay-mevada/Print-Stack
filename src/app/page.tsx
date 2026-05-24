@@ -372,17 +372,27 @@ export default function Home() {
               </div>
             </div>
 
-            <div className={`md:col-span-8 group rounded-2xl md:rounded-3xl p-6 md:p-8 border transition-all duration-500 cursor-pointer flex flex-col ${isDark ? "bg-[#111111] border-white/10 hover:bg-white" : "bg-white border-black/10 hover:bg-stone-900"}`}>
+            <div className={`md:col-span-8 group relative rounded-2xl md:rounded-3xl p-6 md:p-8 border overflow-hidden transition-all duration-500 flex flex-col ${isDark ? "bg-[#111111] border-white/10 hover:border-white/20" : "bg-white border-black/10 hover:border-black/20"}`}>
+              {/* Background ambient blob */}
+              <div className={`absolute -bottom-24 -right-24 w-64 h-64 rounded-full blur-3xl -z-10 transition-transform duration-700 group-hover:scale-110 ${isDark ? "bg-blue-500/10" : "bg-blue-500/5"}`} />
+              
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 h-full min-h-[200px] md:min-h-[220px]">
-                <div className="space-y-2 md:space-y-3 max-w-xl">
-                  <h3 className={`text-2xl md:text-3xl font-black tracking-tight transition-colors ${isDark ? "text-white group-hover:text-black" : "text-stone-900 group-hover:text-white"}`}>{tHome("features.bulkOrders.title")}</h3>
-                  <p className={`text-sm md:text-base font-medium transition-colors ${isDark ? "text-white/60 group-hover:text-black/60" : "text-stone-600 group-hover:text-white/60"}`}>{tHome("features.bulkOrders.desc")}</p>
+                <div className="space-y-2 md:space-y-3 max-w-xl z-10">
+                  <h3 className={`text-2xl md:text-3xl font-black tracking-tight transition-colors ${isDark ? "text-white" : "text-stone-900"}`}>{tHome("features.bulkOrders.title")}</h3>
+                  <p className={`text-sm md:text-base font-medium transition-colors ${isDark ? "text-white/60" : "text-stone-600"}`}>{tHome("features.bulkOrders.desc")}</p>
                   <div className="md:hidden mt-3">
-                    <p className={`text-sm font-medium leading-relaxed ${isDark ? "text-white/60 group-hover:text-black/60" : "text-stone-600 group-hover:text-white/60"}`}>{tHome("features.bulkOrders.desc")}</p>
+                    <p className={`text-sm font-medium leading-relaxed ${isDark ? "text-white/60" : "text-stone-600"}`}>{tHome("features.bulkOrders.desc")}</p>
                   </div>
                 </div>
-                <div className={`hidden md:flex w-16 h-16 border rounded-full items-center justify-center transition-all duration-500 shrink-0 ${isDark ? "bg-white/10 border-white/20 group-hover:bg-black" : "bg-black/5 border-black/10 group-hover:bg-white"}`}>
-                  <ChevronRight className={`w-8 h-8 transition-colors ${isDark ? "text-white" : "text-stone-900"}`} />
+                
+                {/* Decorative Stacked Graphic */}
+                <div className="hidden md:flex relative w-24 h-24 shrink-0 transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-3">
+                  <div className={`absolute top-0 right-0 w-12 h-12 border rounded-xl flex items-center justify-center rotate-6 ${isDark ? "bg-white/5 border-white/10" : "bg-black/5 border-black/10"}`}>
+                    <FileText className={`w-6 h-6 ${isDark ? "text-white/40" : "text-stone-400"}`} />
+                  </div>
+                  <div className={`absolute bottom-0 left-0 w-16 h-16 border rounded-xl flex items-center justify-center -rotate-6 z-10 shadow-lg ${isDark ? "bg-[#18181b] border-white/20" : "bg-white border-black/10"}`}>
+                    <Layers className={`w-7 h-7 ${isDark ? "text-white/80" : "text-stone-700"}`} />
+                  </div>
                 </div>
               </div>
             </div>
@@ -423,7 +433,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================ FOOTER ================ */}
+      {/* ================= FOOTER ================= */}
       <footer className={`py-16 px-6 border-t transition-colors duration-500 ${isDark ? "bg-[#050505] border-white/10 text-white/60" : "bg-[#faf9f6] border-black/10 text-stone-600"}`}>
         <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
           <div className="space-y-6 md:col-span-2">
