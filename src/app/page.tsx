@@ -239,10 +239,6 @@ export default function Home() {
                 Welcome back, {user.user_metadata?.name?.split(' ')[0] || "Student"}
               </span>
             )}
-            {/* Hackathon Badge
-            <div className={`inline-flex items-center gap-2 px-5 py-2 rounded-full border text-xs font-black uppercase tracking-widest backdrop-blur-lg shadow-sm transition-colors duration-500 ${isDark ? "bg-white/5 border-white/10 text-white/70" : "bg-black/5 border-black/10 text-stone-600"}`}>
-              <Sparkles className="w-4 h-4" /> {tHome("hero.badge")}
-            </div> */}
           </div>
 
           <h1 className={`text-4xl lg:text-[10rem] xl:text-[11.5rem] leading-[0.85] font-black tracking-[-0.06em] transition-colors duration-500 lg:tracking-tight tracking-widest ${isDark ? "text-white" : "text-stone-900"}`}>
@@ -256,11 +252,21 @@ export default function Home() {
           </p>
 
           <div className="mt-10 lg:mt-10 flex flex-col sm:flex-row justify-center items-center gap-6">
-            <Link href="https://github.com/tanmay-mevada/Print-Stack" target="_blank">
-              <button className={`hidden w-auto lg:px-12 px-8 py-4 lg:py-5 font-black rounded-xl lg:rounded-2xl text-md lg:text-lg hover:scale-105 transition-all duration-300 lg:flex items-center justify-center gap-2 whitespace-nowrap ${isDark ? "bg-white text-black hover:shadow-[0_20px_60px_rgba(255,255,255,0.2)]" : "bg-stone-900 text-white hover:shadow-[0_20px_60px_rgba(0,0,0,0.2)]"}`}>
-                {t("common.explore")}<ArrowRight className="w-5 h-5" />
-              </button>
-            </Link>
+            
+            {/* Desktop Buttons */}
+            <div className="hidden lg:flex items-center gap-4">
+              <Link href={portalLink}>
+                <button className={`w-auto px-8 lg:px-10 py-4 lg:py-5 font-black rounded-xl lg:rounded-2xl text-md lg:text-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap ${isDark ? "bg-white text-black hover:shadow-[0_20px_60px_rgba(255,255,255,0.2)]" : "bg-stone-900 text-white hover:shadow-[0_20px_60px_rgba(0,0,0,0.2)]"}`}>
+                  {t("common.goToPortal")} <ArrowRight className="w-5 h-5" />
+                </button>
+              </Link>
+
+              <Link href="https://github.com/tanmay-mevada/Print-Stack" target="_blank">
+                <button className={`w-auto px-8 lg:px-10 py-4 lg:py-5 font-black rounded-xl lg:rounded-2xl text-md lg:text-lg hover:scale-105 transition-all duration-300 flex items-center justify-center gap-2 whitespace-nowrap border ${isDark ? "bg-white/5 border-white/20 text-white hover:bg-white/10" : "bg-black/5 border-black/10 text-stone-900 hover:bg-black/10"}`}>
+                  <Github className="w-5 h-5" /> Visit Repo
+                </button>
+              </Link>
+            </div>
 
             {/* Mobile Auth/Portal Buttons */}
             <div className="flex sm:hidden gap-3 mt-4">
@@ -426,7 +432,15 @@ export default function Home() {
               <span className={`font-black tracking-tight text-2xl ${isDark ? "text-white" : "text-stone-900"}`}>PrintStack</span>
             </div>
             <p className={`text-base font-medium leading-relaxed max-w-sm ${isDark ? "text-white/60" : "text-stone-600"}`}>
-              {tHome("footer.developedBy")} <strong className={isDark ? "text-white" : "text-stone-900"}>{tHome("footer.team")}</strong>
+              {tHome("footer.developedBy")}{" "}
+              <Link 
+                href="https://tanmaymevada.vercel.app" 
+                target="_blank"
+                className={`font-black relative group inline-block ${isDark ? "text-white" : "text-stone-900"}`}
+              >
+                Turbo C++
+                <span className={`absolute -bottom-1 left-0 w-0 h-[2px] transition-all duration-300 group-hover:w-full ${isDark ? "bg-white" : "bg-stone-900"}`}></span>
+              </Link>
             </p>
           </div>
         </div>
