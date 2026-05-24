@@ -163,8 +163,6 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* ================= MONOCHROME POLYMORPHIC HERO ================= */}
-     {/* ================= MONOCHROME POLYMORPHIC HERO ================= */}
       <section
         className={`relative w-full min-h-[95svh] lg:min-h-[85vh] flex flex-col items-center justify-center overflow-hidden pt-28 lg:pt-24 pb-16 lg:pb-12 transition-colors duration-500 ${isDark ? "bg-[#0A0A0A]" : "bg-[#faf9f6]"}`}
       >
@@ -241,10 +239,10 @@ export default function Home() {
                 Welcome back, {user.user_metadata?.name?.split(' ')[0] || "Student"}
               </span>
             )}
-            {/* Hackathon Badge */}
+            {/* Hackathon Badge
             <div className={`inline-flex items-center gap-2 px-5 py-2 rounded-full border text-xs font-black uppercase tracking-widest backdrop-blur-lg shadow-sm transition-colors duration-500 ${isDark ? "bg-white/5 border-white/10 text-white/70" : "bg-black/5 border-black/10 text-stone-600"}`}>
               <Sparkles className="w-4 h-4" /> {tHome("hero.badge")}
-            </div>
+            </div> */}
           </div>
 
           <h1 className={`text-4xl lg:text-[10rem] xl:text-[11.5rem] leading-[0.85] font-black tracking-[-0.06em] transition-colors duration-500 lg:tracking-tight tracking-widest ${isDark ? "text-white" : "text-stone-900"}`}>
@@ -428,22 +426,8 @@ export default function Home() {
               <span className={`font-black tracking-tight text-2xl ${isDark ? "text-white" : "text-stone-900"}`}>PrintStack</span>
             </div>
             <p className={`text-base font-medium leading-relaxed max-w-sm ${isDark ? "text-white/60" : "text-stone-600"}`}>
-              {tHome("footer.developedBy")} <strong className={isDark ? "text-white" : "text-stone-900"}>{tHome("footer.team")}</strong> {tHome("footer.hackathon")}
+              {tHome("footer.developedBy")} <strong className={isDark ? "text-white" : "text-stone-900"}>{tHome("footer.team")}</strong>
             </p>
-          </div>
-          <div>
-            <h4 className={`font-bold tracking-wide uppercase text-sm mb-6 ${isDark ? "text-white" : "text-stone-900"}`}>{tHome("footer.teamTurbo")}</h4>
-            <ul className={`space-y-3 text-sm font-medium ${isDark ? "text-white/60" : "text-stone-600"}`}>
-              {(tHome.raw("footer.members") as string[]).map((name, i) => <li key={i}>{name}</li>)}
-            </ul>
-          </div>
-          <div>
-            <h4 className={`font-bold tracking-wide uppercase text-sm mb-6 ${isDark ? "text-white" : "text-stone-900"}`}>{tHome("footer.advisory")}</h4>
-            <ul className={`space-y-3 text-sm font-medium ${isDark ? "text-white/60" : "text-stone-600"}`}>
-              <li>{tHome("footer.mentor")}</li>
-              <li>{tHome("footer.college")}</li>
-              <li>{tHome("footer.domain")}</li>
-            </ul>
           </div>
         </div>
 
