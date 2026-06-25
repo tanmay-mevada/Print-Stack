@@ -1,5 +1,4 @@
-w<div align="center">
-
+<div align="center">
 <img src="public/pblackx.png" alt="PrintStack Logo" width="120"/>
 
 # PrintStack
